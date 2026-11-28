@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $metaTitle := .Params.meta_title | default .Title -}}
+{{- $metaDesc := .Params.meta_description | default .Params.short_description -}}
+{{ .Page.Site.Data.seo = merge (.Page.Site.Data.seo | default dict) (dict "title" $metaTitle "description" $metaDesc) }}
+
+<section class="container mx-auto px-4 py-12">
+  <div class="grid md:grid-cols-2 gap-10">
+    <div>
+      {{ if .Params.image }}
+      <img src="{{ .Params.image }}" alt="{{ .Params.image_alt | default .Title }}" class="w-full">
+      {{ end }}
+    </div>
+    <div>
+      <h1 class="text-3xl font-bold">{{ .Title }}</h1>
+      <p class="mt-4 text-gray-600">{{ .Params.short_description }}</p>
+      <div class="mt-6 prose max-w-none">
+        {{ .Content }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
