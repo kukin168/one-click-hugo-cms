@@ -106,7 +106,7 @@ collections: # A list of collections the CMS should be able to edit
                 field: { label: Image, name: image, widget: image }
   - name: "product"
     label: "Product"
-    folder: "site/content/products"
+    folder: "site/content/products/items"
     path: "{{slug}}/index"
     create: true
     fields:
