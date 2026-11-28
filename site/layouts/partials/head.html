@@ -8,8 +8,5 @@
   <meta name="description" content="{{ $metaDesc }}">
 
   {{ hugo.Generator }}
-  {{- with .Site.Params.favicon }}
-  <link rel="icon" href="{{ . | relURL }}">
-  {{- end }}
-  <!-- 删掉了不存在的 css.html 引用，原项目的样式会由原有打包流程/yarn 处理 -->
+  {{ partial "css" . }}
 </head>
