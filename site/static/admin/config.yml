@@ -2,21 +2,22 @@ backend:
   name: git-gateway
   branch: main
 
-media_folder: "site/static/img" # Folder where user uploaded files should go
+media_folder: "site/static/img"
 public_folder: "img"
 
-collections: # A list of collections the CMS should be able to edit
-  - name: "post" # Used in routes, ie.: /admin/collections/:slug/edit
-    label: "Post" # Used in the UI, ie.: "New Post"
-    folder: "site/content/post" # The path to the folder where the documents are stored
-    path: "{{slug}}/index" # Each document is inside a folder with the slug name.
-    create: true # Allow users to create new documents in this collection
-    fields: # The fields each document in this collection have
+collections:
+  - name: "post"
+    label: "Post"
+    folder: "site/content/post"
+    path: "{{slug}}/index"
+    create: true
+    fields:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Publish Date", name: "date", widget: "datetime"}
       - {label: "Intro Blurb", name: "description", widget: "text"}
       - {label: "Image", name: "image", widget: "image", required: false}
       - {label: "Body", name: "body", widget: "markdown"}
+
   - name: "pages"
     label: "Pages"
     files:
@@ -36,7 +37,7 @@ collections: # A list of collections the CMS should be able to edit
           - {label: "Products", name: products, widget: list, fields: [
               {label: "Image", name: "image", widget: "image"},
               {label: "Text", name: "text", widget: "text"}]}
-          - {label: "Values", name: "values", widget: "object", fields: [
+          - {label: "Values", name: values, widget: "object", fields: [
               {label: "Heading", name: "heading", widget: string},
               {label: "Text", name: "text", widget: "text"}]}
       - file: "site/content/contact/_index.md"
@@ -80,6 +81,7 @@ collections: # A list of collections the CMS should be able to edit
               - {label: Heading, name: heading, widget: string}
               - {label: Text, name: text, widget: text}
               - {label: Image, name: imageUrl, widget: image}
+
   - name: "site_settings"
     label: "Site Settings"
     files:
@@ -104,16 +106,17 @@ collections: # A list of collections the CMS should be able to edit
                 name: images
                 widget: list
                 field: { label: Image, name: image, widget: image }
+
   - name: "product"
     label: "Product"
     folder: "site/content/products/items"
-    path: "{{slug}}/index"
     create: true
+    path: "{{slug}}/index"
     fields:
-      - {label: "Product Title", name: "title", widget: "string"}
-      - {label: "Meta Title", name: "meta_title", widget: "string", required: false}
-      - {label: "Meta Description", name: "meta_description", widget: "text", required: false}
-      - {label: "Product Image", name: "image", widget: "image", required: false}
-      - {label: "Image Alt Text", name: "image_alt", widget: "string", required: false}
-      - {label: "Short Description", name: "summary", widget: "text", required: false}
-      - {label: "Full Product Description", name: "body", widget: "markdown"}
+      - { label: "Product Title", name: "title", widget: "string" }
+      - { label: "Meta Title", name: "meta_title", widget: "string", required: false }
+      - { label: "Meta Description", name: "meta_description", widget: "text", required: false }
+      - { label: "Product Image", name: "image", widget: "image", required: false }
+      - { label: "Image Alt Text", name: "image_alt", widget: "string", required: false }
+      - { label: "Short Description", name: "summary", widget: "text", required: false }
+      - { label: "Full Product Description", name: "body", widget: "markdown" }
