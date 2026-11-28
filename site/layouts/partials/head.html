@@ -11,5 +11,5 @@
   {{- with .Site.Params.favicon }}
   <link rel="icon" href="{{ . | relURL }}">
   {{- end }}
-  {{- partial "css.html" . -}}
+  <!-- 删掉了不存在的 css.html 引用，原项目的样式会由原有打包流程/yarn 处理 -->
 </head>
