@@ -1,22 +1,31 @@
 {{ define "main" }}
-{{- $metaTitle := .Params.meta_title | default .Title -}}
-{{- $metaDesc := .Params.meta_description | default .Params.short_description -}}
-{{ .Page.Site.Data.seo = merge (.Page.Site.Data.seo | default dict) (dict "title" $metaTitle "description" $metaDesc) }}
-
 <section class="container mx-auto px-4 py-12">
-  <div class="grid md:grid-cols-2 gap-10">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+    <!-- 产品图片 -->
     <div>
       {{ if .Params.image }}
-      <img src="{{ .Params.image }}" alt="{{ .Params.image_alt | default .Title }}" class="w-full">
+      <img src="{{ .Params.image }}" alt="{{ .Params.image_alt | default .Title }}" class="w-full rounded shadow">
       {{ end }}
     </div>
+
+    <!-- 产品信息 -->
     <div>
-      <h1 class="text-3xl font-bold">{{ .Title }}</h1>
-      <p class="mt-4 text-gray-600">{{ .Params.short_description }}</p>
-      <div class="mt-6 prose max-w-none">
+      <h1 class="text-3xl font-bold mb-4">{{ .Title }}</h1>
+      <div class="prose max-w-none mb-6">
         {{ .Content }}
       </div>
+
+      <div class="mt-8">
+        <a href="/contact" class="inline-block bg-blue-600 text-white px-6 py-3 rounded no-underline hover:bg-blue-700">
+          Request a Quote
+        </a>
+      </div>
     </div>
+  </div>
+
+  <!-- 返回产品列表 -->
+  <div class="mt-10">
+    <a href="/products" class="text-blue-600 no-underline">← Back to all products</a>
   </div>
 </section>
 {{ end }}
