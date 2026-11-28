@@ -6,7 +6,6 @@
 
   <title>{{ $metaTitle }}</title>
   <meta name="description" content="{{ $metaDesc }}">
-
   {{ hugo.Generator }}
-  {{ partial "css" . }}
+  <!-- 删掉任何 {{ partial "css" ... }} 调用！样式由 yarn build 的打包产物自行在页面引入 -->
 </head>
