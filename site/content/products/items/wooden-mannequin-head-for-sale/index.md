@@ -1,5 +1,6 @@
 ---
-title: Wooden mannequin head for sale
+title: Wooden mannequin head for sale, Wooden mannequin head supplier, We are a
+  wooden mannequin head factory.
 meta_title: High quality
 meta_description: Wooden mannequin head
 image: mt11-z-1.jpg
